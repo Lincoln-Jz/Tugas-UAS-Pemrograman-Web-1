@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Produk - BRODI</title>
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f7f8f8;
+            color: #222;
+        }
+
+        a {
+            color: inherit;
+            text-decoration: none;
+        }
+
+        /* HEADER - disamakan dengan Landing Page BRODI */
+        header {
+            width: 100%;
+            background: #fff;
+            border-bottom: 1px solid #eee;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .navbar {
+            max-width: 1350px;
+            height: 75px;
+            margin: auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            color: #103b48;
+            font-size: 27px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            -webkit-text-stroke: .5px;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            transition: .3s;
+        }
+
+        .nav-menu a:hover,
+        .nav-menu a.active {
+            color: #b38b52;
+        }
+
+        .nav-icons {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-icon {
+            border: 0;
+            background: none;
+            color: #222;
+            font-size: 18px;
+            padding: 8px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .nav-icon:hover {
+            color: #b38b52;
+            transform: translateY(-2px);
+        }
+
+        .menu-toggle {
+            display: none;
+            border: 0;
+            background: none;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        /* DETAIL PRODUK */
+        .detail-wrapper {
+            max-width: 1250px;
+            margin: 55px auto 75px;
+            padding: 0 30px;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            color: #103b48;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 25px;
+        }
+
+        .back-link:hover {
+            color: #b38b52;
+        }
+
+        .detail-card {
+            display: grid;
+            grid-template-columns: 1.08fr .92fr;
+            gap: 55px;
+            background: #fff;
+            padding: 35px;
+            border-radius: 12px;
+            box-shadow: 0 8px 30px rgba(16, 59, 72, .07);
+        }
+
+        .product-gallery {
+            min-width: 0;
+        }
+
+        .main-image {
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #f3f4f2;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .main-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .product-information {
+            padding: 12px 5px;
+        }
+
+        .product-information h1 {
+            color: #103b48;
+            font-size: 32px;
+            line-height: 1.25;
+            margin-bottom: 18px;
+        }
+
+        .product-price {
+            color: #103b48;
+            font-size: 30px;
+            font-weight: 700;
+            margin: 22px 0 25px;
+        }
+
+        .product-description {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-bottom: 28px;
+        }
+
+        .option-section {
+            margin: 25px 0;
+        }
+
+        .option-title {
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 14px;
+        }
+
+        .option-title span {
+            color: #777;
+            font-weight: 400;
+        }
+
+        .size-options {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .size-button {
+            min-width: 54px;
+            height: 43px;
+            padding: 0 12px;
+            border: 1px solid #ddd;
+            background: #fff;
+            color: #333;
+            cursor: pointer;
+            transition: .2s;
+            border-radius: 4px;
+        }
+
+        .size-button:hover {
+            border-color: #103b48;
+        }
+
+        .size-button.selected {
+            background: #103b48;
+            border-color: #103b48;
+            color: #fff;
+        }
+
+        .quantity-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 25px;
+        }
+
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            height: 43px;
+        }
+
+        .quantity-control button {
+            width: 40px;
+            height: 100%;
+            border: 0;
+            background: #fff;
+            cursor: pointer;
+            font-size: 18px;
+            color: #103b48;
+        }
+
+        .quantity-control input {
+            width: 42px;
+            height: 100%;
+            border: 0;
+            outline: 0;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .add-cart-button {
+            width: 480px;
+            max-width: 100%;
+            box-sizing: border-box;
+            min-height: 52px;
+            margin-top: 28px;
+            border: 2px solid #103b48;
+            border-radius: 5px;
+            background: #fff;
+            color: #103b48;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .add-cart-button:hover {
+            background: #103b48;
+            color: #fff;
+        }
+
+        .checkout-button {
+            width: 480px;
+            max-width: 100%;
+            box-sizing: border-box;
+            min-height: 52px;
+            margin-top: 12px;
+            border: 2px solid #103b48;
+            border-radius: 5px;
+            background: #103b48;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: .5px;
+            cursor: pointer;
+            transition: .25s;
+        }
+
+        .checkout-button:hover {
+            background: #fff;
+            color: #103b48;
+        }
+
+        .notice {
+            display: none;
+            width: 480px;
+            max-width: 100%;
+            box-sizing: border-box;
+            margin-top: 14px;
+            padding: 12px 14px;
+            border-radius: 5px;
+            background: #edf4f2;
+            color: #103b48;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        footer {
+            background: #f5f5f5;
+            color: #103b48;
+            border-top: 1px solid #103b48;
+            padding: 18px 20px;
+            text-align: center;
+        }
+
+        footer h2 {
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+
+        footer p {
+            margin: 0;
+            color: #103b48;
+            font-size: 12px;
+        }
+
+        @media (max-width: 850px) {
+            .detail-card {
+                gap: 30px;
+                padding: 25px;
+            }
+
+            .product-information h1 {
+                font-size: 27px;
+            }
+
+            .product-price {
+                font-size: 26px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                height: 65px;
+                padding: 0 18px;
+            }
+
+            .logo {
+                font-size: 22px;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav-menu {
+                display: none;
+                position: absolute;
+                top: 65px;
+                left: 0;
+                width: 100%;
+                padding: 10px 20px;
+                background: #fff;
+                flex-direction: column;
+                gap: 0;
+                border-bottom: 1px solid #eee;
+            }
+
+            .nav-menu.open {
+                display: flex;
+            }
+
+            .nav-menu li {
+                padding: 14px 0;
+                border-bottom: 1px solid #eee;
+            }
+
+            .nav-icons {
+                gap: 5px;
+            }
+
+            .nav-icon {
+                font-size: 15px;
+                padding: 5px;
+            }
+
+            .detail-wrapper {
+                margin: 30px auto 50px;
+                padding: 0 15px;
+            }
+
+            .detail-card {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 18px;
+            }
+
+            .product-information {
+                padding: 5px 0 10px;
+            }
+
+            .product-information h1 {
+                font-size: 25px;
+            }
+
+            .product-price {
+                font-size: 26px;
+                margin: 16px 0 20px;
+            }
+        }
+
+        @media (max-width: 420px) {
+            .nav-icons {
+                gap: 0;
+            }
+
+            .nav-icon {
+                font-size: 14px;
+                padding: 4px;
+            }
+
+            .size-button {
+                min-width: 48px;
+            }
+        }
+    
+
+
+/* Daftar kartu alamat tersimpan */
+.address-panel {
+    overflow: hidden;
+}
+.address-form-card {
+    display: flex;
+    flex-direction: column;
+}
+.address-form-card h2 {
+    flex: 0 0 auto;
+}
+.address-form {
+    flex: 1 1 auto;
+    min-height: 0;
+}
+.address-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    overflow-y: auto;
+    padding: 2px 6px 8px 2px;
+}
+.address-list:empty { display: none; }
+.address-item {
+    flex: 0 0 auto;
+    border: 1px solid #d5e0e2;
+    border-radius: 28px;
+    padding: 18px 22px;
+    color: #103b48;
+    background: #fff;
+    box-shadow: 0 2px 9px rgba(16, 59, 72, .25);
+}
+.address-item-name {
+    font-size: 30px;
+    line-height: 1.2;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+.address-item-phone {
+    font-size: 22px;
+    line-height: 1.35;
+    margin-bottom: 7px;
+}
+.address-item-detail {
+    font-size: 18px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+.address-add-another {
+    flex: 0 0 auto;
+    display: block;
+    width: 100%;
+    padding: 13px 10px;
+    border: 0;
+    background: transparent;
+    color: #103b48;
+    font-size: 27px;
+    cursor: pointer;
+    transition: color .2s, opacity .25s;
+}
+.address-add-another:hover { color: #b38b52; }
+.address-add-another:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+.address-form-card.form-mode h2 { display: block; }
+.address-form-card.list-mode h2 { display: none; }
+.address-form-card.list-mode .address-form { display: none; }
+.address-form-card.list-mode .address-list { display: flex; }
+.address-form-card.form-mode .address-list { display: none; }
+.address-form-card.form-mode .address-add-another { display: none; }
+.address-form-card.list-mode .address-add-another { display: block; }
+.address-form-card.empty-mode .address-list { display: none; }
+.address-form-card.empty-mode .address-add-another { display: none; }
+@media (max-width: 600px) {
+    .address-item { padding: 15px 17px; border-radius: 22px; }
+    .address-item-name { font-size: 25px; }
+    .address-item-phone { font-size: 18px; }
+    .address-item-detail { font-size: 15px; }
+    .address-add-another { font-size: 22px; }
+}
+
+
+/* Base floating panel: hidden by default, header remains clickable */
+.address-panel {
+    position: fixed;
+    z-index: 2000;
+    left: 50%;
+    bottom: 0;
+    width: min(825px, calc(100% - 30px));
+    height: min(690px, 88vh);
+    padding: 24px 28px 22px;
+    background: #fff;
+    border-radius: 48px 48px 0 0;
+    box-shadow: 0 -3px 12px rgba(0, 0, 0, .22);
+    transform: translate(-50%, 110%);
+    transition: transform .45s ease;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow: hidden;
+    pointer-events: none;
+}
+.address-panel.show {
+    transform: translate(-50%, 0);
+    pointer-events: auto;
+}
+/* Header stays above the panel so its address icon can also close it */
+header, .navbar, .header {
+    position: relative;
+    z-index: 2100;
+}
+.address-form-card {
+    flex: 1;
+    min-height: 0;
+    border: 2px solid #103b48;
+    border-radius: 36px;
+    padding: 22px 24px;
+    overflow-y: auto;
+    background: #fff;
+}
+.address-form-card h2 {
+    color: #103b48;
+    font-size: 25px;
+    text-align: center;
+    margin: 0 0 18px;
+}
+.address-form {
+    display: block;
+    width: 100%;
+}
+.address-form .address-field { margin-bottom: 11px; }
+.address-form input,
+.address-form textarea {
+    display: block;
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 14px;
+    border: 1px solid #d7dfe1;
+    border-radius: 7px;
+    background: #fff;
+    color: #222;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    box-sizing: border-box;
+}
+.address-location-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 11px;
+}
+.address-form textarea { min-height: 125px; resize: vertical; }
+.address-panel-actions {
+    display: flex;
+    justify-content: flex-start;
+    gap: 10px;
+}
+.address-action-button {
+    min-width: 112px;
+    padding: 12px 22px;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.address-save-button { border: 2px solid #103b48; background: #103b48; color: #fff; }
+.address-cancel-button { border: 2px solid #103b48; background: #fff; color: #103b48; }
+.address-list {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+    overflow-y: auto;
+    padding: 2px 6px 8px 2px;
+}
+.address-list:empty { display: none; }
+.address-item {
+    flex: 0 0 auto;
+    border: 1px solid #d5e0e2;
+    border-radius: 28px;
+    padding: 18px 22px;
+    color: #103b48;
+    background: #fff;
+    box-shadow: 0 2px 9px rgba(16, 59, 72, .25);
+}
+.address-item-name { font-size: 30px; line-height: 1.2; font-weight: 700; margin-bottom: 4px; }
+.address-item-phone { font-size: 22px; line-height: 1.35; margin-bottom: 7px; }
+.address-item-detail { font-size: 18px; line-height: 1.45; overflow-wrap: anywhere; }
+.address-add-another {
+    flex: 0 0 auto;
+    display: block;
+    width: 100%;
+    padding: 13px 10px;
+    border: 0;
+    background: transparent;
+    color: #103b48;
+    font-size: 27px;
+    cursor: pointer;
+}
+.address-add-another:disabled { opacity: .45; cursor: not-allowed; }
+.address-form-card.form-mode h2 { display: block; }
+.address-form-card.list-mode h2 { display: none; }
+.address-form-card.list-mode .address-form { display: none; }
+.address-form-card.list-mode .address-list { display: flex; }
+.address-form-card.form-mode .address-list,
+.address-form-card.form-mode .address-add-another,
+.address-form-card.empty-mode .address-list,
+.address-form-card.empty-mode .address-add-another { display: none; }
+.address-form-card.list-mode .address-add-another { display: block; }
+@media (max-width: 600px) {
+    .address-panel { width: calc(100% - 16px); height: min(720px, 88vh); padding: 16px 14px; border-radius: 30px 30px 0 0; }
+    .address-form-card { padding: 17px 14px; border-radius: 24px; }
+    .address-form-card h2 { font-size: 21px; }
+    .address-location-grid { gap: 7px; }
+    .address-item { padding: 15px 17px; border-radius: 22px; }
+    .address-item-name { font-size: 25px; }
+    .address-item-phone { font-size: 18px; }
+    .address-item-detail { font-size: 15px; }
+    .address-add-another { font-size: 22px; }
+}
+
+
+/* Border pembungkus hanya tampil pada mode formulir, bukan mode daftar kartu */
+.address-form-card.list-mode {
+    border: none !important;
+    box-shadow: none !important;
+    background: transparent !important;
+    padding: 0 24px !important;
+}
+
+.address-form-card.form-mode {
+    border: 2px solid #103b48 !important;
+    border-radius: 36px;
+    background: #fff !important;
+}
+
+@media (max-width: 600px) {
+    .address-form-card.list-mode {
+        padding: 0 14px !important;
+    }
+    .address-form-card.form-mode {
+        border: 2px solid #103b48 !important;
+        border-radius: 24px;
+    }
+}
+
+
+/* Tombol selesai khusus tampilan daftar kartu alamat */
+.address-list-footer {
+    display: none;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 2px;
+}
+.address-form-card.list-mode ~ .address-list-footer {
+    display: flex;
+}
+.address-list-done-button {
+    min-width: 112px;
+    padding: 12px 22px;
+    border: 2px solid #103b48;
+    border-radius: 5px;
+    background: #103b48;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.address-list-done-button:hover {
+    background: #0b2d37;
+}
+
+
+.address-primary-label {
+    display: inline-block;
+    margin-bottom: 8px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    background: #eaf1f2;
+    color: #103b48;
+    font-size: 13px;
+    font-weight: 700;
+}
+.address-card-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}
+.address-edit-button,
+.address-delete-button {
+    padding: 7px 12px;
+    border-radius: 4px;
+    background: #fff;
+    cursor: pointer;
+    font-size: 14px;
+}
+.address-edit-button {
+    border: 1px solid #103b48;
+    color: #103b48;
+}
+.address-delete-button {
+    border: 1px solid #d93025;
+    color: #d93025;
+}
+.address-delete-button:hover { background: #fff1f0; }
+
+</style>
+</head>
+
+<body>
+    <header>
+        <div class="navbar">
+            <a href="index.html#beranda" class="logo">BRODI</a>
+
+            <button class="menu-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
+
+            <ul class="nav-menu" id="mainMenu">
+                <li><a href="index.html#beranda">Home</a></li>
+                <li><a href="index.html#koleksi" class="active">Koleksi</a></li>
+                <li><a href="index.html#tentang">Tentang Kami</a></li>
+            </ul>
+
+            <div class="nav-icons">
+                <button class="nav-icon" title="Pencarian" aria-label="Pencarian"><i class="fa-solid fa-magnifying-glass"></i></button>
+                <a class="nav-icon" href="keranjang.html" title="Keranjang" aria-label="Keranjang"><i class="fa-solid fa-cart-shopping"></i></a>
+                <button class="nav-icon address-trigger" title="Alamat Pengiriman" aria-label="Alamat Pengiriman"><i class="fa-solid fa-location-dot"></i></button>
+                <a class="nav-icon" href="pesanan.html" title="Pesanan" aria-label="Pesanan"><i class="fa-solid fa-box"></i></a>
+            </div>
+        </div>
+    </header>
+
+    <main class="detail-wrapper">
+        <a href="index.html#koleksi" class="back-link">
+            <i class="fa-solid fa-arrow-left"></i> Kembali ke koleksi
+        </a>
+
+        <section class="detail-card">
+            <div class="product-gallery">
+                <div class="main-image">
+                    <img id="productImage" src="gambar/katalog_sepatu_1.webp" alt="Brodi Sepatu">
+                </div>
+            </div>
+
+            <div class="product-information">
+                <h1 id="productName">Brodi Sepatu 1</h1>
+                <div class="product-price" id="productPrice">Rp 100.000</div>
+
+                <p class="product-description" id="productDescription">
+                    Sepatu pilihan dari BRODI yang dirancang untuk melengkapi gaya dan aktivitas sehari-hari.
+                </p>
+
+                <div class="option-section">
+                    <div class="option-title">Ukuran <span id="selectedSizeText">- Pilih ukuran</span></div>
+                    <div class="size-options">
+                        <button type="button" class="size-button" data-size="36">36</button>
+                        <button type="button" class="size-button" data-size="37">37</button>
+                        <button type="button" class="size-button" data-size="38">38</button>
+                        <button type="button" class="size-button" data-size="39">39</button>
+                        <button type="button" class="size-button" data-size="40">40</button>
+                        <button type="button" class="size-button" data-size="41">41</button>
+                        <button type="button" class="size-button" data-size="42">42</button>
+                        <button type="button" class="size-button" data-size="43">43</button>
+                        <button type="button" class="size-button" data-size="44">44</button>
+                        <button type="button" class="size-button" data-size="45">45</button>
+                    </div>
+                </div>
+
+                <div class="quantity-row">
+                    <strong style="font-size:14px;">Jumlah</strong>
+                    <div class="quantity-control">
+                        <button type="button" id="minusQuantity" aria-label="Kurangi jumlah">−</button>
+                        <input type="number" id="quantity" value="1" min="1" max="99" readonly>
+                        <button type="button" id="plusQuantity" aria-label="Tambah jumlah">+</button>
+                    </div>
+                </div>
+
+                <button type="button" class="add-cart-button" id="addToCart">
+                    <i class="fa-solid fa-cart-shopping"></i> TAMBAH KE KERANJANG
+                </button>
+
+                <button type="button" class="checkout-button" id="checkoutNow">
+                    <i class="fa-solid fa-bag-shopping"></i> CHECKOUT
+                </button>
+
+                <div class="notice" id="notice" role="status"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2026 BRODI. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        $(document).ready(function () {
+            const products = {
+                1: { name: "Brodi Sepatu 1", price: 100000, image: "gambar/katalog_sepatu_1.webp" },
+                2: { name: "Brodi Sepatu 2", price: 200000, image: "gambar/katalog_sepatu_2.webp" },
+                3: { name: "Brodi Sepatu 3", price: 300000, image: "gambar/katalog_sepatu_3.webp" },
+                4: { name: "Brodi Sepatu 4", price: 400000, image: "gambar/katalog_sepatu_4.webp" },
+                5: { name: "Brodi Sepatu 5", price: 500000, image: "gambar/katalog_sepatu_5.webp" },
+                6: { name: "Brodi Sepatu 6", price: 600000, image: "gambar/katalog_sepatu_6.webp" }
+            };
+
+            const params = new URLSearchParams(window.location.search);
+            const productId = params.get("id");
+            const product = products[productId] || products[1];
+
+            $("#productName").text(product.name);
+            $("#productPrice").text("Rp " + product.price.toLocaleString("id-ID"));
+            $("#productImage").attr("src", product.image).attr("alt", product.name);
+            document.title = product.name + " - BRODI";
+
+            let selectedSize = null;
+
+            $(".size-button").on("click", function () {
+                $(".size-button").removeClass("selected");
+                $(this).addClass("selected");
+                selectedSize = $(this).data("size");
+                $("#selectedSizeText").text("- " + selectedSize);
+                $("#notice").stop(true, true).hide();
+            });
+
+            $("#minusQuantity").on("click", function () {
+                let quantity = Math.max(1, Number($("#quantity").val()) - 1);
+                $("#quantity").val(quantity);
+            });
+
+            $("#plusQuantity").on("click", function () {
+                let quantity = Math.min(99, Number($("#quantity").val()) + 1);
+                $("#quantity").val(quantity);
+            });
+
+            $("#addToCart").on("click", function () {
+                if (!selectedSize) {
+                    $("#notice").text("Silakan pilih ukuran sepatu terlebih dahulu.").fadeIn();
+                    return;
+                }
+
+                const quantity = Number($("#quantity").val());
+                const CART_KEY = "brodi_cart_v1";
+                let cart = [];
+                try {
+                    const savedCart = JSON.parse(localStorage.getItem(CART_KEY) || "[]");
+                    cart = Array.isArray(savedCart) ? savedCart : [];
+                } catch (error) {
+                    cart = [];
+                }
+
+                const existingItem = cart.find(function (item) {
+                    return String(item.productId) === String(productId) &&
+                           String(item.size) === String(selectedSize);
+                });
+
+                if (existingItem) {
+                    existingItem.quantity = Math.min(99, Number(existingItem.quantity) + quantity);
+                } else {
+                    cart.push({
+                        productId: Number(productId) || 1,
+                        size: Number(selectedSize),
+                        quantity: quantity
+                    });
+                }
+
+                localStorage.setItem(CART_KEY, JSON.stringify(cart));
+                $("#notice").text(
+                    product.name + " ukuran " + selectedSize +
+                    " berhasil ditambahkan ke keranjang."
+                ).fadeIn();
+            });
+
+            $("#checkoutNow").on("click", function () {
+                if (!selectedSize) {
+                    $("#notice").text("Silakan pilih ukuran sepatu terlebih dahulu sebelum checkout.").fadeIn();
+                    return;
+                }
+
+                const quantity = Number($("#quantity").val()) || 1;
+                localStorage.setItem("brodi_checkout_items_v1", JSON.stringify([{
+                    productId: Number(productId) || 1,
+                    size: Number(selectedSize),
+                    quantity: quantity
+                }]));
+                localStorage.setItem("brodi_checkout_mode_v1", "direct");
+                window.location.href = "checkout.html";
+            });
+
+            $(".menu-toggle").on("click", function () {
+                $("#mainMenu").toggleClass("open");
+                $(this).attr("aria-expanded", $("#mainMenu").hasClass("open"));
+            });
+
+            $(".nav-menu a").on("click", function () {
+                $("#mainMenu").removeClass("open");
+                $(".menu-toggle").attr("aria-expanded", "false");
+            });
+        });
+    </script>
+
+<!-- FLOATING FORM ALAMAT PENGIRIMAN -->
+<section class="address-panel" id="addressPanel" aria-label="Alamat Pengiriman" aria-hidden="true">
+    <div class="address-form-card empty-mode" id="addressFormCard">
+        <h2>Tambah alamat pengiriman</h2>
+
+        <div class="address-list" id="addressList"></div>
+
+        <form class="address-form" id="shippingAddressForm">
+            <div class="address-field">
+                <input type="text" id="receiverName" placeholder="Nama lengkap" autocomplete="name" required>
+            </div>
+            <div class="address-field">
+                <input type="tel" id="receiverPhone" placeholder="Nomor telepon" autocomplete="tel"
+                    pattern="[0-9+() -]{8,18}" required>
+            </div>
+            <div class="address-location-grid">
+                <input type="text" id="receiverProvince" placeholder="Provinsi" required>
+                <input type="text" id="receiverCity" placeholder="Kota/Kabupaten" required>
+                <input type="text" id="receiverDistrict" placeholder="Kecamatan" required>
+                <input type="text" id="receiverPostal" placeholder="Kode pos" inputmode="numeric"
+                    pattern="[0-9]{5}" maxlength="5" required>
+            </div>
+            <div class="address-field">
+                <textarea id="receiverAddress"
+                    placeholder="Alamat lengkap (nama jalan, nomor rumah, RT/RW, kelurahan)" required></textarea>
+            </div>
+        </form>
+
+        <button type="button" class="address-add-another" id="addAnotherAddress" style="display:none;">
+            + Tambah alamat baru
+        </button>
+    </div>
+
+    <div class="address-panel-actions" id="addressFormActions">
+        <button type="submit" form="shippingAddressForm"
+            class="address-action-button address-save-button" id="saveAddressButton">Simpan</button>
+        <button type="button" class="address-action-button address-cancel-button"
+            id="addressCancelButton">Batal</button>
+    </div>
+    <div class="address-list-footer" id="addressListFooter">
+        <button type="button" class="address-list-done-button" id="addressListDoneButton">SELESAI</button>
+    </div>
+</section>
+
+<script>
+
+
+// Floating alamat BRODI: data tersimpan dan tersinkronisasi melalui LocalStorage.
+document.addEventListener("DOMContentLoaded", function () {
+    const STORAGE_KEY = "brodi_shipping_addresses_v1";
+
+    const panel = document.getElementById("addressPanel");
+    const triggers = document.querySelectorAll(".address-trigger");
+    const formCard = document.getElementById("addressFormCard");
+    const form = document.getElementById("shippingAddressForm");
+    const addressList = document.getElementById("addressList");
+    const addAnotherButton = document.getElementById("addAnotherAddress");
+    const actions = document.getElementById("addressFormActions");
+    const cancelButton = document.getElementById("addressCancelButton");
+    const listDoneButton = document.getElementById("addressListDoneButton");
+
+    if (!panel || !triggers.length || !formCard || !form || !addressList ||
+        !addAnotherButton || !actions || !cancelButton || !listDoneButton) {
+        console.error("Elemen floating alamat BRODI tidak lengkap.");
+        return;
+    }
+
+    function loadAddresses() {
+        try {
+            const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+            return Array.isArray(saved) ? saved.slice(0, 3) : [];
+        } catch (error) {
+            console.error("Data alamat BRODI tidak dapat dibaca:", error);
+            return [];
+        }
+    }
+
+    let addresses = loadAddresses();
+    let editingIndex = null;
+
+    function saveAddresses() {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(addresses));
+        } catch (error) {
+            alert("Alamat tidak dapat disimpan di browser. Periksa pengaturan penyimpanan browser.");
+            console.error("Gagal menyimpan alamat BRODI:", error);
+        }
+    }
+
+    function openPanel() {
+        addresses = loadAddresses();
+        panel.classList.add("show");
+        panel.setAttribute("aria-hidden", "false");
+        if (addresses.length > 0) {
+            setListMode();
+        } else {
+            formCard.classList.remove("form-mode", "list-mode");
+            formCard.classList.add("empty-mode");
+            actions.style.display = "flex";
+            addAnotherButton.style.display = "none";
+        }
+    }
+
+    function closePanel() {
+        panel.classList.remove("show");
+        panel.setAttribute("aria-hidden", "true");
+        editingIndex = null;
+    }
+
+    function setFormMode() {
+        formCard.classList.remove("list-mode", "empty-mode");
+        formCard.classList.add("form-mode");
+        formCard.querySelector("h2").textContent = "Tambah alamat pengiriman";
+        addAnotherButton.style.display = "none";
+        form.reset();
+        actions.style.display = "flex";
+        document.getElementById("saveAddressButton").textContent =
+            editingIndex === null ? "Simpan" : "Simpan perubahan";
+    }
+
+    function renderAddresses() {
+        addressList.replaceChildren();
+
+        addresses.forEach(function (address, index) {
+            const item = document.createElement("article");
+            item.className = "address-item";
+
+            if (index === 0) {
+                const primary = document.createElement("div");
+                primary.className = "address-primary-label";
+                primary.textContent = "Alamat utama";
+                item.append(primary);
+            }
+
+            const name = document.createElement("div");
+            name.className = "address-item-name";
+            name.textContent = address.name;
+
+            const phone = document.createElement("div");
+            phone.className = "address-item-phone";
+            phone.textContent = address.phone;
+
+            const detail = document.createElement("div");
+            detail.className = "address-item-detail";
+            detail.textContent = address.detail + ", " + address.district + ", " +
+                address.city + ", " + address.province + " " + address.postal;
+
+            const actionGroup = document.createElement("div");
+            actionGroup.className = "address-card-actions";
+
+            const edit = document.createElement("button");
+            edit.type = "button";
+            edit.className = "address-edit-button";
+            edit.textContent = "Ubah alamat";
+            edit.addEventListener("click", function () {
+                editingIndex = index;
+                document.getElementById("receiverName").value = address.name;
+                document.getElementById("receiverPhone").value = address.phone;
+                document.getElementById("receiverProvince").value = address.province;
+                document.getElementById("receiverCity").value = address.city;
+                document.getElementById("receiverDistrict").value = address.district;
+                document.getElementById("receiverPostal").value = address.postal;
+                document.getElementById("receiverAddress").value = address.detail;
+                formCard.classList.remove("list-mode", "empty-mode");
+                formCard.classList.add("form-mode");
+                formCard.querySelector("h2").textContent = "Alamat Pengiriman";
+                addAnotherButton.style.display = "none";
+                actions.style.display = "flex";
+                document.getElementById("saveAddressButton").textContent = "Simpan perubahan";
+            });
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "address-delete-button";
+            remove.textContent = "Hapus alamat";
+            remove.addEventListener("click", function () {
+                if (!window.confirm("Hapus alamat ini?")) return;
+                addresses.splice(index, 1);
+                saveAddresses();
+                setListMode();
+            });
+
+            actionGroup.append(edit, remove);
+            item.append(name, phone, detail, actionGroup);
+            addressList.append(item);
+        });
+    }
+
+    function setListMode() {
+        formCard.classList.remove("form-mode", "empty-mode");
+        formCard.classList.add("list-mode");
+        formCard.querySelector("h2").textContent = "Tambah alamat pengiriman";
+        actions.style.display = "none";
+        renderAddresses();
+
+        const atLimit = addresses.length >= 3;
+        addAnotherButton.disabled = atLimit;
+        addAnotherButton.textContent = "+ Tambah alamat baru";
+        addAnotherButton.style.display = atLimit ? "none" : "block";
+    }
+
+    triggers.forEach(function (button) {
+        button.addEventListener("click", function (event) {
+            event.preventDefault();
+            event.stopPropagation();
+            if (panel.classList.contains("show")) {
+                closePanel();
+            } else {
+                openPanel();
+            }
+        });
+    });
+
+    addAnotherButton.addEventListener("click", function () {
+        addresses = loadAddresses();
+        if (addresses.length < 3) {
+            editingIndex = null;
+            setFormMode();
+        } else {
+            setListMode();
+        }
+    });
+
+    listDoneButton.addEventListener("click", closePanel);
+
+    cancelButton.addEventListener("click", function () {
+        editingIndex = null;
+        addresses = loadAddresses();
+        if (addresses.length > 0) {
+            setListMode();
+        } else {
+            form.reset();
+            formCard.classList.remove("form-mode", "list-mode");
+            formCard.classList.add("empty-mode");
+            addAnotherButton.style.display = "none";
+            actions.style.display = "flex";
+            closePanel();
+        }
+    });
+
+    form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!form.reportValidity()) return;
+
+        const address = {
+            name: document.getElementById("receiverName").value.trim(),
+            phone: document.getElementById("receiverPhone").value.trim(),
+            province: document.getElementById("receiverProvince").value.trim(),
+            city: document.getElementById("receiverCity").value.trim(),
+            district: document.getElementById("receiverDistrict").value.trim(),
+            postal: document.getElementById("receiverPostal").value.trim(),
+            detail: document.getElementById("receiverAddress").value.trim()
+        };
+
+        addresses = loadAddresses();
+        if (editingIndex !== null) {
+            if (editingIndex < addresses.length) {
+                addresses[editingIndex] = address;
+            }
+            editingIndex = null;
+        } else {
+            if (addresses.length >= 3) {
+                setListMode();
+                return;
+            }
+            addresses.push(address);
+        }
+
+        saveAddresses();
+        addresses = loadAddresses();
+        setListMode();
+    });
+
+    // Perubahan LocalStorage dari halaman/tab BRODI lain langsung diperbarui.
+    window.addEventListener("storage", function (event) {
+        if (event.key !== STORAGE_KEY && event.key !== null) return;
+        addresses = loadAddresses();
+
+        if (panel.classList.contains("show") &&
+            formCard.classList.contains("list-mode")) {
+            setListMode();
+        }
+    });
+});
+
+
+</script>
+</body>
+</html>
